@@ -16,7 +16,7 @@
       gtag('config', 'AW-11213387429');
     </script>
 
-    <!-- Event snippet for نقرة صادرة إلى الخارج conversion page -->
+    <!-- Event snippet for نقرة صادرة إلى الخارج conversion page (الأول) -->
     <script>
     function gtag_report_conversion(url) {
       var callback = function () {
@@ -26,6 +26,22 @@
       };
       gtag('event', 'conversion', {
           'send_to': 'AW-11213387429/gOwNCIn3vb4cEKXt-uIp',
+          'event_callback': callback
+      });
+      return false;
+    }
+    </script>
+
+    <!-- Event snippet for نقرة صادرة إلى الخارج (1) conversion page (الثاني - المضاف حديثاً) -->
+    <script>
+    function gtag_report_conversion_2(url) {
+      var callback = function () {
+        if (typeof(url) != 'undefined') {
+          window.location = url;
+        }
+      };
+      gtag('event', 'conversion', {
+          'send_to': 'AW-11213387429/p_Y-CKKSu80cEKXt-uIp',
           'event_callback': callback
       });
       return false;
@@ -42,7 +58,7 @@
     elem.appendChild(script); 
     </script>
 
-    <!-- Call and WhatsApp tracking functions with conversion support (UPDATED NUMBER) -->
+    <!-- Call and WhatsApp tracking functions with conversion support -->
     <script>
     function makePhoneCall(phoneNumber) {
       var cleanNumber = String(phoneNumber).replace(/[\s\-]/g, '');
@@ -55,8 +71,13 @@
       }
       var telUrl = 'tel:' + cleanNumber;
       
+      // استدعاء دالة التتبع الأولى
       if (typeof gtag_report_conversion === 'function') {
         gtag_report_conversion(telUrl);
+      }
+      // استدعاء دالة التتبع الثانية (المضافة حديثاً)
+      if (typeof gtag_report_conversion_2 === 'function') {
+        gtag_report_conversion_2(telUrl);
       }
       
       setTimeout(function() {
@@ -67,8 +88,13 @@
     }
 
     function trackWhatsAppClick(url) {
+      // استدعاء دالة التتبع الأولى
       if (typeof gtag_report_conversion === 'function') {
         gtag_report_conversion(url);
+      }
+      // استدعاء دالة التتبع الثانية (المضافة حديثاً)
+      if (typeof gtag_report_conversion_2 === 'function') {
+        gtag_report_conversion_2(url);
       }
       setTimeout(function() {
         window.open(url, '_blank');
@@ -999,8 +1025,13 @@
         // Handle contact form submission with conversion tracking
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
+            // استدعاء دالة التتبع الأولى
             if (typeof gtag_report_conversion === 'function') {
                 gtag_report_conversion();
+            }
+            // استدعاء دالة التتبع الثانية (المضافة حديثاً)
+            if (typeof gtag_report_conversion_2 === 'function') {
+                gtag_report_conversion_2();
             }
             alert('شكراً لتواصلكم مع شركة جوهرة الخليج - افضل شركة مكافحة حشرات الكويت! سيتم الاتصال بكم فوراً لتأكيد موعد الخدمة والكشف المجاني.');
             this.reset();
